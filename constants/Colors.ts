@@ -10,7 +10,7 @@ export default {
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#fff',
+    text: '#ffffffff',
     background: '#000',
     tint: tintColorDark,
     tabIconDefault: '#ccc',

@@ -1,57 +1,74 @@
+import { Tabs } from 'expo-router';
+import { Calendar, CheckCircle2, Target, Timer } from 'lucide-react-native';
 import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const insets = useSafeAreaInsets();
+
+  const baseHeight = Platform.OS === 'ios' ? 60 : 60; // base height of tab bar
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+        tabBarActiveTintColor: '#6366f1',
+        tabBarInactiveTintColor: '#475569',
+        headerShown: false,
+        tabBarStyle: {
+          backgroundColor: '#030712',
+          borderTopWidth: 1,
+          borderTopColor: '#1e293b',
+
+          // DYNAMIC HEIGHT: add safe area inset for all platforms
+          height: baseHeight + insets.bottom,
+
+          // Padding ensures icons aren't on the very edge
+          paddingBottom: insets.bottom > 0 ? insets.bottom : 10,
+          paddingTop: 8,
+
+          elevation: 0,
+          shadowOpacity: 0,
+        },
+        tabBarLabelStyle: {
+          fontFamily: 'SpaceMono',
+          fontSize: 10,
+          fontWeight: 'bold',
+          letterSpacing: 1,
+          marginTop: 4,
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: 'LOG',
+          tabBarIcon: ({ color }) => <CheckCircle2 size={24} color={color} />,
         }}
       />
+
       <Tabs.Screen
-        name="two"
+        name="timer"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: 'SYNC',
+          tabBarIcon: ({ color }) => <Timer size={24} color={color} />,
+        }}
+      />
+
+      <Tabs.Screen
+        name="tracker"
+        options={{
+          title: 'ARCHIVE',
+          tabBarIcon: ({ color }) => <Calendar size={24} color={color} />,
+        }}
+      />
+
+      <Tabs.Screen
+        name="goals"
+        options={{
+          title: 'CORE',
+          tabBarIcon: ({ color }) => <Target size={24} color={color} />,
         }}
       />
     </Tabs>

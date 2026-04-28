@@ -14,26 +14,50 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nitesh_kumar_13.tokusatsu",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Tokusatsu needs microphone access for voice recognition.",
+        "NSSpeechRecognitionUsageDescription": "Tokusatsu needs speech recognition access."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "bundler": "metro",
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "package": "com.nitesh_kumar_13.tokusatsu",
+      "permissions": [
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS"
+      ]
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Tokusatsu needs microphone access.",
+          "speechRecognitionPermission": "Tokusatsu needs speech recognition access."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 35,
+            "targetSdkVersion": 35,
+            "buildToolsVersion": "35.0.0",
+            "kotlinVersion": "2.1.20",
+            "kspVersion": "2.1.20-1.0.28"
+          }
+        }
+      ]
     ],
-    "experiments": {
-      "typedRoutes": true
+    "extra": {
+      "eas": {
+        "projectId": "067baa0c-cf99-416f-8c7b-fbbbfd756257"
+      }
     }
   }
 }
